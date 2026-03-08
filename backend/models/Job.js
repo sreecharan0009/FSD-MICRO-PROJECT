@@ -25,6 +25,11 @@ const jobSchema = new mongoose.Schema(
       type: Number,
       required: [true, "Salary is required"],
     },
+    jobType: {
+      type: String,
+      enum: ["Full-time", "Part-time", "Remote", "Internship"],
+      default: "Full-time",
+    },
     postedBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
